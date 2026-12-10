@@ -3,6 +3,37 @@
 > [!WARNING]
 > This package is **deprecated** in favor of [serpapi-golang](https://github.com/serpapi/serpapi-golang).
 > Please migrate to the newer implementation.
+> This repository is no longer maintained and will be archived (read-only).
+
+## Migrating to serpapi-golang
+
+```bash
+go get github.com/serpapi/serpapi-golang
+```
+
+```go
+// before: github.com/serpapi/google-search-results-golang
+search := serpapi.NewGoogleSearch(parameter, os.Getenv("SERPAPI_KEY"))
+results, err := search.GetJSON()
+
+// after: github.com/serpapi/serpapi-golang
+setting := serpapi.NewSerpApiClientSetting(os.Getenv("SERPAPI_KEY"))
+setting.Engine = "google"
+client := serpapi.NewClient(setting)
+results, err := client.Search(parameter)
+```
+
+| google-search-results-golang | serpapi-golang |
+|---|---|
+| `NewGoogleSearch(parameter, apiKey)`, `NewSearch(engine, parameter, apiKey)` | `NewClient(setting)`, with `setting.Engine` or an `engine` parameter |
+| `GetJSON()` | `Search(parameter)` |
+| `GetHTML()` | `Html(parameter)` |
+| `GetLocation(location, limit)` | `Location(location, limit)` |
+| `GetAccount()` | `Account()` |
+| `GetSearchArchive(searchID)` | `SearchArchive(searchID)` |
+
+serpapi-golang also adds Markdown output, image upload, `context.Context` variants, structured HTTP errors and persistent connections.
+See its [README](https://github.com/serpapi/serpapi-golang#readme).
 
 ----
 
